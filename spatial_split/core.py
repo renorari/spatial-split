@@ -189,7 +189,7 @@ def split_spatial_video(
         # Map only video (and optionally audio)
         cmd += ["-map", "0:v:0"]
         if audio:
-            cmd += ["-map", "0:a?"]
+            cmd += ["-map", "0:a:0?"]
 
         # Video encoding
         if codec:
@@ -303,7 +303,7 @@ def create_side_by_side(
 
     # Map audio from the first input
     if audio:
-        cmd += ["-map", "0:a?"]
+        cmd += ["-map", "0:a:0?"]
         cmd += ["-c:a", "copy"]
 
     # Video encoding
